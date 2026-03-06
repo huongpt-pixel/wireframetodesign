@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joy Loyalty - The Flexible Loyalty Platform Built to Maximize Retention | Avada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#06038d',
+                        'navy-light': '#1a17a0',
+                        coral: '#e8453c',
+                        'coral-dark': '#d13a32',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @font-face {
+            font-family: "Averta";
+            src: local("Averta");
+            font-weight: 400;
+            font-display: swap;
+            font-style: normal;
+        }
+        html {
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.03em;
+            font-weight: 700 !important;
+        }
+        h1 {
+            font-size: 64px !important;
+            line-height: 72px !important;
+        }
+        h2 {
+            font-size: 48px !important;
+            line-height: 72px !important;
+        }
+        body {
+            color: #616161;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Custom shadows - layered, not flat */
+        .shadow-card {
+            box-shadow:
+                0 1px 2px rgba(6, 3, 141, 0.04),
+                0 4px 12px rgba(6, 3, 141, 0.06),
+                0 12px 32px rgba(6, 3, 141, 0.08);
+        }
+        .shadow-card-hover {
+            box-shadow:
+                0 2px 4px rgba(6, 3, 141, 0.06),
+                0 8px 20px rgba(6, 3, 141, 0.08),
+                0 20px 48px rgba(6, 3, 141, 0.1);
+        }
+        .shadow-float {
+            box-shadow:
+                0 2px 8px rgba(6, 3, 141, 0.06),
+                0 8px 24px rgba(6, 3, 141, 0.1);
+        }
+
+        /* Button states */
+        .btn-navy {
+            background: #06038d;
+            color: #fff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-navy:hover {
+            background: #1a17a0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(6, 3, 141, 0.3);
+        }
+        .btn-navy:active { transform: translateY(0); }
+        .btn-navy:focus-visible {
+            outline: 2px solid #06038d;
+            outline-offset: 2px;
+        }
+
+        .btn-coral {
+            background: #e8453c;
+            color: #fff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-coral:hover {
+            background: #d13a32;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(232, 69, 60, 0.3);
+        }
+        .btn-coral:active { transform: translateY(0); }
+        .btn-coral:focus-visible {
+            outline: 2px solid #e8453c;
+            outline-offset: 2px;
+        }
+
+        .btn-outline-navy {
+            border: 1.5px solid #06038d;
+            color: #06038d;
+            background: transparent;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        }
+        .btn-outline-navy:hover {
+            background: rgba(6, 3, 141, 0.05);
+            transform: translateY(-1px);
+        }
+        .btn-outline-navy:active { transform: translateY(0); }
+        .btn-outline-navy:focus-visible {
+            outline: 2px solid #06038d;
+            outline-offset: 2px;
+        }
+
+        .btn-outline-white {
+            border: 1.5px solid #fff;
+            color: #fff;
+            background: transparent;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        }
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        .btn-outline-white:active { transform: translateY(0); }
+        .btn-outline-white:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #06038d;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-white:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+        }
+        .btn-white:active { transform: translateY(0); }
+        .btn-white:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .btn-purple-cta {
+            background: linear-gradient(135deg, #6c3bdb, #8b5cf6);
+            color: #fff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-purple-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(108, 59, 219, 0.4);
+        }
+        .btn-purple-cta:active { transform: translateY(0); }
+        .btn-purple-cta:focus-visible {
+            outline: 2px solid #6c3bdb;
+            outline-offset: 2px;
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Checkmark list */
+        .check-list li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 14px;
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .check-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 20px;
+            height: 20px;
+            background: #06038d;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 12px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Brand logo marquee */
+        .logo-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .logo-track {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            width: max-content;
+        }
+        .logo-track-left {
+            animation: scrollLeft 60s linear infinite;
+        }
+        .logo-track-right {
+            animation: scrollRight 60s linear infinite;
+        }
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes scrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        .brand-logo {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+            flex-shrink: 0;
+        }
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Card hover */
+        .feature-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Testimonial cards */
+        .testimonial-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Stat counter gradient text */
+        .stat-gradient {
+            background: linear-gradient(90deg, #06038D 0%, #FF7675 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(90deg, #06038D 0%, #FF7675 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Analytics tab */
+        .analytics-tab {
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .analytics-tab.active {
+            background: #06038d;
+            color: #fff;
+        }
+
+        /* Pricing card popular */
+        .pricing-card-popular {
+            border: 2px solid #06038d;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
+        <div class="flex items-center gap-10">
+            <a href="#" class="flex items-center gap-2">
+                <img src="brand-assets/logo-avada.png" alt="Avada" class="h-8 w-auto">
+                <span class="font-heading font-bold text-xl text-navy tracking-tight">avada</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" class="text-sm font-medium text-gray-600 hover:text-navy transition-colors duration-200">Products</a>
+                <a href="#" class="text-sm font-medium text-gray-600 hover:text-navy transition-colors duration-200">Solutions</a>
+                <a href="#" class="text-sm font-medium text-gray-600 hover:text-navy transition-colors duration-200">Resources</a>
+            </div>
+        </div>
+        <a href="#" class="btn-purple-cta hidden md:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold">
+            Start Shopify free trial
+        </a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="pt-[120px] pb-16 md:pt-[160px] md:pb-24 bg-white relative overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <!-- Left content -->
+            <div class="flex-1 max-w-xl">
+                <div class="inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-full px-4 py-1.5 mb-6">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#5E8E3E"><path d="M15.337 23.979l2.987-9.202h-6.329l6.326-14.777h-8.663l-2.987 14.777h5.337z"/></svg>
+                    <span class="text-sm font-semibold text-green-800">Built for Shopify</span>
+                </div>
+                <h1 class="font-heading text-gray-900 mb-5">
+                    The Flexible Loyalty Platform Built to <span class="text-gradient">Maximize Retention</span>
+                </h1>
+                <p class="text-gray-500 mb-8 leading-relaxed">
+                    Built for ambitious Shopify brands that want full control over loyalty as they grow.
+                </p>
+                <a href="#" class="btn-navy inline-flex items-center px-7 py-3.5 rounded-lg text-sm font-semibold">
+                    Get started for free
+                </a>
+            </div>
+            <!-- Right mockup -->
+            <div class="flex-1 flex justify-center relative">
+                <div class="relative w-[340px]">
+                    <!-- Loyalty dashboard mockup -->
+                    <div class="shadow-card rounded-2xl bg-white p-0 overflow-hidden">
+                        <div class="bg-navy px-5 py-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-white text-sm font-semibold">Joy Loyalty</div>
+                                <div class="text-white/60 text-xs">Dashboard</div>
+                            </div>
+                        </div>
+                        <div class="p-4 space-y-3 bg-gray-50 min-h-[280px]">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-white rounded-xl p-3 shadow-sm">
+                                    <div class="text-[10px] text-gray-400 mb-1">Active Members</div>
+                                    <div class="text-lg font-bold text-gray-800">2,450</div>
+                                    <div class="text-[10px] text-green-500 font-medium">+12% this month</div>
+                                </div>
+                                <div class="bg-white rounded-xl p-3 shadow-sm">
+                                    <div class="text-[10px] text-gray-400 mb-1">Retention Rate</div>
+                                    <div class="text-lg font-bold text-gray-800">89%</div>
+                                    <div class="text-[10px] text-green-500 font-medium">+5% vs last month</div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-xl p-3 shadow-sm">
+                                <div class="text-[10px] text-gray-400 mb-2">Points Activity</div>
+                                <div class="flex items-end gap-1 h-12">
+                                    <div class="flex-1 bg-navy/20 rounded-sm" style="height:40%"></div>
+                                    <div class="flex-1 bg-navy/30 rounded-sm" style="height:55%"></div>
+                                    <div class="flex-1 bg-navy/40 rounded-sm" style="height:70%"></div>
+                                    <div class="flex-1 bg-navy/30 rounded-sm" style="height:60%"></div>
+                                    <div class="flex-1 bg-navy/50 rounded-sm" style="height:85%"></div>
+                                    <div class="flex-1 bg-navy/40 rounded-sm" style="height:75%"></div>
+                                    <div class="flex-1 bg-navy rounded-sm" style="height:90%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white rounded-xl px-3 py-2 shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-yellow-500 text-sm">&#9733;</span>
+                                        <span class="text-[11px] text-gray-700 font-medium">500 pts earned</span>
+                                    </div>
+                                    <span class="text-[10px] text-green-500 font-semibold">+500</span>
+                                </div>
+                                <div class="bg-white rounded-xl px-3 py-2 shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-amber-500 text-sm">&#9733;</span>
+                                        <span class="text-[11px] text-gray-700 font-medium">Gold Tier Unlocked</span>
+                                    </div>
+                                    <span class="text-[10px] text-navy font-semibold">VIP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating stats -->
+                    <div class="absolute -top-4 -right-4 shadow-float rounded-xl bg-white px-4 py-3 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-gray-800">$500M+ revenue</div>
+                            <div class="text-[11px] text-gray-400">powered by Joy</div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-3 -left-4 shadow-float rounded-xl bg-white px-4 py-3 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-gray-800">4.9/5.0</div>
+                            <div class="text-[11px] text-gray-400">1,531 reviews</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trusted By Brands -->
+<section class="py-10 border-t border-b border-gray-100 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <p class="text-center text-sm text-gray-400 font-medium mb-8">Trusted by fast-growing Shopify brands</p>
+        <!-- Row 1 - scroll left -->
+        <div class="logo-marquee mb-5">
+            <div class="logo-track logo-track-left">
+                <img src="logo brand - joy/Frame 2085654419.png" alt="Allbirds" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/(9)-paulas-choice-logo.png" alt="Paula's Choice" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/(12)-Switchbot-logo.png" alt="SwitchBot" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Candier-Logo-2025 1.png" alt="Candier" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/LYNK_MAIN_LOGO_BLACK 1.png" alt="Lynk Fragrances" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/logo_20singularu 1.png" alt="Singularu" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/NovaPRO_Logopng_3abf60da-7ee9-4cd8-a055-2e034d13f188 1.png" alt="NovaPRO" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Main_Logo_Black 2.png" alt="The Skin Bay" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60779.png" alt="Tiny Land" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/KoreanSkincare_640_150px 1.png" alt="Korean Skincare" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/pure-encapsulations 1.png" alt="Pure Encapsulations" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/glamourus_d51e915a-56d4-4437-9d47-e52bcb878640 (1) 2.png" alt="GlamourUs" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/(24)-the-tinsel-rack.png" alt="The Tinsel Rack" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Redber-Full-colour-logo-NO-background_60558008-db57-423d-a54f-002d30ad7d31 1.png" alt="Redber Coffee" class="h-9 brand-logo object-contain">
+                <!-- Duplicate for seamless loop -->
+                <img src="logo brand - joy/Frame 2085654419.png" alt="Allbirds" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/(9)-paulas-choice-logo.png" alt="Paula's Choice" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/(12)-Switchbot-logo.png" alt="SwitchBot" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Candier-Logo-2025 1.png" alt="Candier" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/LYNK_MAIN_LOGO_BLACK 1.png" alt="Lynk Fragrances" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/logo_20singularu 1.png" alt="Singularu" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/NovaPRO_Logopng_3abf60da-7ee9-4cd8-a055-2e034d13f188 1.png" alt="NovaPRO" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Main_Logo_Black 2.png" alt="The Skin Bay" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60779.png" alt="Tiny Land" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/KoreanSkincare_640_150px 1.png" alt="Korean Skincare" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/pure-encapsulations 1.png" alt="Pure Encapsulations" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/glamourus_d51e915a-56d4-4437-9d47-e52bcb878640 (1) 2.png" alt="GlamourUs" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/(24)-the-tinsel-rack.png" alt="The Tinsel Rack" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/Redber-Full-colour-logo-NO-background_60558008-db57-423d-a54f-002d30ad7d31 1.png" alt="Redber Coffee" class="h-9 brand-logo object-contain">
+            </div>
+        </div>
+        <!-- Row 2 - scroll right -->
+        <div class="logo-marquee">
+            <div class="logo-track logo-track-right">
+                <img src="logo brand - joy/deltaone_1200x628_538c1800-fcc8-4e68-9441-1e4829dfe340 2.png" alt="Delta One" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/LOGOOO_73c3e6b8-de0c-4871-b967-3eac8be20fc2 1.png" alt="7OCigars" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/logo_410x 1.png" alt="Defender" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/Group.png" alt="The Game Collection" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/Group 1948756497.png" alt="Derma Express" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60788.png" alt="Amore Mall" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/image 60797.png" alt="Seyoul" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/image 60796.png" alt="Stephen & Penelope" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60419.png" alt="Starpil" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60790.png" alt="Lash Jungle" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60792.png" alt="GlassStaff" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60781.png" alt="Songmont" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60782.png" alt="Näak" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60798.png" alt="Motherswork" class="h-[30px] brand-logo object-contain">
+                <!-- Duplicate for seamless loop -->
+                <img src="logo brand - joy/deltaone_1200x628_538c1800-fcc8-4e68-9441-1e4829dfe340 2.png" alt="Delta One" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/LOGOOO_73c3e6b8-de0c-4871-b967-3eac8be20fc2 1.png" alt="7OCigars" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/logo_410x 1.png" alt="Defender" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/Group.png" alt="The Game Collection" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/Group 1948756497.png" alt="Derma Express" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60788.png" alt="Amore Mall" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/image 60797.png" alt="Seyoul" class="h-6 brand-logo object-contain">
+                <img src="logo brand - joy/image 60796.png" alt="Stephen & Penelope" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60419.png" alt="Starpil" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60790.png" alt="Lash Jungle" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60792.png" alt="GlassStaff" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60781.png" alt="Songmont" class="h-[30px] brand-logo object-contain">
+                <img src="logo brand - joy/image 60782.png" alt="Näak" class="h-9 brand-logo object-contain">
+                <img src="logo brand - joy/image 60798.png" alt="Motherswork" class="h-[30px] brand-logo object-contain">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Core Features Intro -->
+<section class="py-16 md:py-24 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-heading text-gray-900 mb-4">
+                Your customer loyalty. Your rules. <span class="text-gradient">Zero limitations</span>
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">
+                One platform flexible enough to design, build, and integrate loyalty exactly how you want it — across product pages, cart, checkout, and in-store.
+            </p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <!-- Rewards Program -->
+            <div class="feature-card bg-white rounded-2xl p-8 shadow-card">
+                <span class="inline-block text-xs font-semibold text-navy bg-navy/5 px-3 py-1 rounded-full mb-4">Rewards Program</span>
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-3">Reward unlimited actions that <span class="text-gradient">drive profit</span></h3>
+                <p class="text-gray-500 text-sm mb-5">Go beyond rigid point structures. Configure every rule, every trigger, every reward to match your exact strategy.</p>
+                <ul class="check-list">
+                    <li>Choose from 15+ earning actions or create your own combinations</li>
+                    <li>Set custom point rules, multipliers, and conditions without code</li>
+                    <li>Control reward values and redemption limits on your terms</li>
+                </ul>
+            </div>
+
+            <!-- VIP Tier & Membership -->
+            <div class="feature-card bg-white rounded-2xl p-8 shadow-card">
+                <span class="inline-block text-xs font-semibold text-navy bg-navy/5 px-3 py-1 rounded-full mb-4">VIP Tier & Membership</span>
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-3">Maximize CLTV & AOV with flexible <span class="text-gradient">VIP tiers</span></h3>
+                <p class="text-gray-500 text-sm mb-5">Design tier systems that motivate repeat purchases and maximize AOV, totally align with your customer segments and goals.</p>
+                <ul class="check-list">
+                    <li>Set flexible upgrade rules on your terms</li>
+                    <li>Deliver tier-exclusive perks and earning rates</li>
+                    <li>Drive repeat behavior through visible progress at account and checkout</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Referrals -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card">
+                <span class="inline-block text-xs font-semibold text-navy bg-navy/5 px-3 py-1 rounded-full mb-4">Referrals</span>
+                <h3 class="font-heading text-lg font-bold text-gray-900 mb-3">Turn customers' love into the <span class="text-gradient">strongest sales force</span></h3>
+                <p class="text-gray-500 text-sm mb-4">Set your own reward logic. Control both sides of the referral. Scale acquisition while protecting your margins.</p>
+                <ul class="check-list">
+                    <li>Launch referral campaigns with custom rewards and unique links</li>
+                    <li>Track referrers and referees directly inside Shopify</li>
+                    <li>Block abuse with email, device, and IP verification</li>
+                </ul>
+            </div>
+
+            <!-- Loyalty Touchpoints -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card">
+                <span class="inline-block text-xs font-semibold text-navy bg-navy/5 px-3 py-1 rounded-full mb-4">Loyalty Touchpoints</span>
+                <h3 class="font-heading text-lg font-bold text-gray-900 mb-3">Stand out with your unique <span class="text-gradient">loyalty experience</span></h3>
+                <p class="text-gray-500 text-sm mb-4">Your brand. Your design. Your message. Customize every touchpoint so loyalty feels native — not bolted on.</p>
+                <ul class="check-list">
+                    <li>Edit widgets, banners, and popups to match your brand identity</li>
+                    <li>Control placement, timing, and messaging across 30+ touchpoints</li>
+                    <li>Build a seamless experience without writing code — or go deeper with full developer access</li>
+                </ul>
+            </div>
+
+            <!-- POS Integration -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card">
+                <span class="inline-block text-xs font-semibold text-navy bg-navy/5 px-3 py-1 rounded-full mb-4">POS Integration</span>
+                <h3 class="font-heading text-lg font-bold text-gray-900 mb-3">Native POS empowers <span class="text-gradient">seamless loyalty</span></h3>
+                <p class="text-gray-500 text-sm mb-4">Extend your program to in-store with zero friction. Same rules, same rewards, same flexibility — everywhere customers shop.</p>
+                <ul class="check-list">
+                    <li>Sync earning and redemption across online and Shopify POS</li>
+                    <li>Let staff view points and apply rewards directly at checkout</li>
+                    <li>Configure how loyalty displays and functions at each location</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex justify-center gap-4">
+            <a href="#" class="btn-navy inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold">Start for free</a>
+            <a href="#" class="btn-outline-navy inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold">See what's possible</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Analytics -->
+<section class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="font-heading text-gray-900 mb-4">
+                Limitless reports to see what matters to <span class="text-gradient">your retention</span>
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">
+                Build reports around the metrics you care about. See revenue, retention, and program performance — your way.
+            </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="analytics-tab active px-5 py-2.5 rounded-full text-sm font-semibold border border-navy/20" onclick="setActiveTab(this)">Customer retention</button>
+            <button class="analytics-tab px-5 py-2.5 rounded-full text-sm font-semibold text-gray-500 border border-gray-200 hover:border-navy/30" onclick="setActiveTab(this)">Member analytics</button>
+            <button class="analytics-tab px-5 py-2.5 rounded-full text-sm font-semibold text-gray-500 border border-gray-200 hover:border-navy/30" onclick="setActiveTab(this)">Referral analytics</button>
+            <button class="analytics-tab px-5 py-2.5 rounded-full text-sm font-semibold text-gray-500 border border-gray-200 hover:border-navy/30" onclick="setActiveTab(this)">Points analytics</button>
+        </div>
+
+        <!-- Analytics mockup -->
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-card p-8">
+            <div class="flex items-end gap-2 h-48">
+                <div class="flex-1 bg-navy/15 rounded-t-md" style="height:40%"></div>
+                <div class="flex-1 bg-navy/25 rounded-t-md" style="height:55%"></div>
+                <div class="flex-1 bg-navy/35 rounded-t-md" style="height:70%"></div>
+                <div class="flex-1 bg-navy/25 rounded-t-md" style="height:60%"></div>
+                <div class="flex-1 bg-navy/50 rounded-t-md" style="height:85%"></div>
+                <div class="flex-1 bg-navy/40 rounded-t-md" style="height:75%"></div>
+                <div class="flex-1 bg-navy/60 rounded-t-md" style="height:90%"></div>
+                <div class="flex-1 bg-navy/30 rounded-t-md" style="height:65%"></div>
+                <div class="flex-1 bg-navy/45 rounded-t-md" style="height:80%"></div>
+                <div class="flex-1 bg-navy/55 rounded-t-md" style="height:88%"></div>
+                <div class="flex-1 bg-navy/35 rounded-t-md" style="height:72%"></div>
+                <div class="flex-1 bg-navy rounded-t-md" style="height:95%"></div>
+            </div>
+            <div class="h-px bg-gray-200 mt-0 mb-3"></div>
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Native Shopify Integration -->
+<section class="py-16 md:py-24 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-14">
+            <h2 class="font-heading text-gray-900 mb-4">
+                Native <span class="text-gradient">Shopify Integration</span>
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">
+                Connect Joy to your existing tools. Sync data where you need it. Automate workflows that match your operations.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Automate loyalty actions with Shopify Flow</h4>
+                <p class="text-gray-500 text-sm">Trigger rewards, issue store credit, and automate actions based on loyalty events.</p>
+            </div>
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Share VIP status across your stack</h4>
+                <p class="text-gray-500 text-sm">Sync tiers to Shopify metafields so other apps can target the same segments.</p>
+            </div>
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Keep referral data in Shopify profiles</h4>
+                <p class="text-gray-500 text-sm">Store referral tags and notes directly in Shopify to manage rewards inside your Shopify admin.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: 3rd Party Integrations -->
+<section class="py-16 md:py-20 bg-gray-50">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="font-heading text-gray-900 mb-3">
+                Connect your most favourite tools. <span class="text-gradient">Limit nothing.</span>
+            </h2>
+            <p class="text-gray-500 max-w-lg mx-auto">
+                Integrate with 33+ apps and build custom connections through our API. Your loyalty data flows wherever you need it.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 max-w-2xl mx-auto mb-10">
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-[10px]">Klaviyo</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-white font-bold text-[9px]">Mailchimp</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-[10px]">Gorgias</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-[10px]">Zapier</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-bold text-[9px]">Flow</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold text-[8px]">Omnisend</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-white font-bold text-[8px]">ReCharge</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-card flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white font-bold text-[9px]">Stamped</div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="#" class="btn-outline-navy inline-flex items-center px-7 py-3 rounded-lg text-sm font-semibold">Stay connected</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Social Proof Stats -->
+<section class="py-16 md:py-24 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6 text-center">
+        <h2 class="font-heading text-gray-900 mb-16">
+            Built for brands that demand flexibility <span class="text-gradient">at scale.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+            <div class="text-center">
+                <div class="font-heading text-5xl md:text-6xl font-bold stat-gradient mb-3">10K+</div>
+                <p class="text-gray-400 text-sm">businesses empowering</p>
+            </div>
+            <div class="text-center">
+                <div class="font-heading text-5xl md:text-6xl font-bold stat-gradient mb-3">4.9/5.0</div>
+                <p class="text-gray-400 text-sm">from 1,537+ reviews on Shopify</p>
+            </div>
+            <div class="text-center">
+                <div class="font-heading text-5xl md:text-6xl font-bold stat-gradient mb-3">500M+</div>
+                <p class="text-gray-400 text-sm">assisted orders with loyalty programs</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 8: Testimonials -->
+<section class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-14">
+            <h2 class="font-heading text-gray-900">
+                What <span class="text-gradient">Our Users</span> Are Saying
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="testimonial-card bg-green-50 rounded-2xl p-6 shadow-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-green-200 flex items-center justify-center">
+                        <span class="text-green-700 font-bold text-sm">LP</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-gray-800">La Petite Lake</div>
+                        <div class="flex gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    "Fantastic, a very good app to sell. I am extremely pleased with the level of support and service. The team goes above and beyond."
+                </p>
+            </div>
+
+            <div class="testimonial-card bg-orange-50 rounded-2xl p-6 shadow-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center">
+                        <span class="text-orange-700 font-bold text-sm">CA</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-gray-800">Christopher A</div>
+                        <div class="flex gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    "I'm extremely pleased with the level of support. The Joy team answered all my questions and helped me set everything up perfectly."
+                </p>
+            </div>
+
+            <div class="testimonial-card bg-blue-50 rounded-2xl p-6 shadow-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center">
+                        <span class="text-blue-700 font-bold text-sm">DP</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-gray-800">DesertPrime</div>
+                        <div class="flex gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    "The app handles our loyalty program really well. Our repeat purchase rate increased by 35% within 3 months of using Joy."
+                </p>
+            </div>
+
+            <div class="testimonial-card bg-purple-50 rounded-2xl p-6 shadow-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-purple-200 flex items-center justify-center">
+                        <span class="text-purple-700 font-bold text-sm">AC</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-gray-800">Accessories</div>
+                        <div class="flex gap-0.5">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#facc15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    "The Shopify POS integration is seamless. Our in-store and online loyalty programs finally work as one."
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 9: Pricing -->
+<section class="py-16 md:py-24 bg-white" id="pricing">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <h2 class="font-heading text-gray-900 text-center mb-10">
+            Flexible plans tailored to <span class="text-gradient">your growth</span>
+        </h2>
+
+        <!-- Starter Banner -->
+        <div class="bg-navy/5 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+            <div>
+                <h4 class="font-heading font-bold text-gray-900 mb-1">Starter — For new businesses, ready to grow.</h4>
+                <p class="text-gray-500 text-sm">150 monthly free orders. Basic points programs, referrals and loyalty widget.</p>
+            </div>
+            <a href="#" class="btn-outline-navy inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap">Start for free</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Essential -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card">
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">Essential</h3>
+                <div class="mb-3">
+                    <span class="font-heading text-3xl font-bold text-gray-900">$24.99</span>
+                    <span class="text-gray-400 text-sm">/month</span>
+                </div>
+                <p class="text-gray-500 text-sm mb-4">Growing stores focus on repeat purchases</p>
+                <div class="text-xs font-semibold text-navy bg-navy/5 rounded-lg px-3 py-2 mb-5">500 monthly free orders included</div>
+                <ul class="space-y-2.5 mb-6">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Complete points & referral programs
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Dedicated loyalty page
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Shopify Flow and 30+ integrations
+                    </li>
+                </ul>
+                <a href="#" class="btn-outline-navy w-full inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold">Try 14-day trial</a>
+            </div>
+
+            <!-- Advanced (Most Popular) -->
+            <div class="feature-card pricing-card-popular bg-white rounded-2xl p-7 shadow-card">
+                <div class="inline-block text-xs font-bold text-white bg-navy px-3 py-1 rounded-full mb-3">Most Popular</div>
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">Advanced</h3>
+                <div class="mb-3">
+                    <span class="font-heading text-3xl font-bold text-gray-900">$99</span>
+                    <span class="text-gray-400 text-sm">/month</span>
+                </div>
+                <p class="text-gray-500 text-sm mb-4">Ambitious brands want to maximize retention with personalization</p>
+                <div class="text-xs font-semibold text-navy bg-navy/5 rounded-lg px-3 py-2 mb-5">2,000 monthly free orders included</div>
+                <ul class="space-y-2.5 mb-6">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        VIP tier system
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Loyalty rule engine
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Redeem in cart drawer
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Loyalty account (Shopify UI)
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Shopify POS extension
+                    </li>
+                </ul>
+                <a href="#" class="btn-navy w-full inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold">Try 14-day trial</a>
+            </div>
+
+            <!-- Ultimate -->
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card">
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">Ultimate</h3>
+                <div class="mb-3">
+                    <span class="font-heading text-3xl font-bold text-gray-900">$499</span>
+                    <span class="text-gray-400 text-sm">/month</span>
+                </div>
+                <p class="text-gray-500 text-sm mb-4">High volume brands with custom loyalty workflows</p>
+                <div class="text-xs font-semibold text-navy bg-navy/5 rounded-lg px-3 py-2 mb-5">7,000 monthly free orders included</div>
+                <ul class="space-y-2.5 mb-6">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Dynamic point expiration
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Checkout loyalty extensions
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Developer toolkit
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Headless commerce (Hydrogen)
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        White-glove onboarding
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        On-demand development
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-navy mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Scalable loyalty solutions
+                    </li>
+                </ul>
+                <a href="#" class="btn-outline-navy w-full inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold">Talk to a loyalty expert</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 10: Why Joy -->
+<section class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <h2 class="font-heading text-gray-900 text-center mb-14">
+            Build loyalty that scales <span class="text-gradient">with your brand</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Flexible by design, built to scale</h4>
+                <p class="text-gray-500 text-sm">Shape loyalty your way today, then scale it across channels, touchpoints, and teams as you grow.</p>
+            </div>
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Guided by retention experts</h4>
+                <p class="text-gray-500 text-sm">Get strategic support to design the program you envision — not just templates you have to work around.</p>
+            </div>
+            <div class="feature-card bg-white rounded-2xl p-7 shadow-card text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy/5 flex items-center justify-center mx-auto mb-5">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06038d" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h4 class="font-heading text-base font-bold text-gray-900 mb-3">Built-in safeguards that you control</h4>
+                <p class="text-gray-500 text-sm">Set your own fraud rules, point limits, and redemption caps. Protect your program your way.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 11: Final CTA -->
+<section class="py-16 md:py-24 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-[800px] mx-auto px-6 text-center relative z-10">
+        <h2 class="font-heading text-white mb-8">
+            Maximize retention with the best-in-class flexible loyalty platform
+        </h2>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#" class="btn-white inline-flex items-center px-7 py-3.5 rounded-lg text-sm font-semibold">Try for free</a>
+            <a href="#" class="btn-outline-white inline-flex items-center px-7 py-3.5 rounded-lg text-sm font-semibold">Talk to an expert</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 py-12">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex flex-col md:flex-row gap-10 mb-10">
+            <div class="md:w-1/3">
+                <div class="flex items-center gap-2 mb-4">
+                    <img src="brand-assets/logo-avada.png" alt="Avada" class="h-7 w-auto brightness-200">
+                    <span class="font-heading font-bold text-lg text-white tracking-tight">avada</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    The flexible loyalty platform built to maximize retention for Shopify brands.
+                </p>
+            </div>
+            <div class="flex-1 grid grid-cols-2 md:grid-cols-3 gap-8">
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Product</h5>
+                    <div class="space-y-2.5">
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Rewards Program</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">VIP Tiers</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Referrals</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">POS Integration</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Integrations</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Resources</h5>
+                    <div class="space-y-2.5">
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Help Center</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Blog</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">API Docs</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Changelog</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold text-sm mb-4">Company</h5>
+                    <div class="space-y-2.5">
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">About</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Contact</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Privacy Policy</a>
+                        <a href="#" class="block text-gray-400 text-sm hover:text-white transition-colors duration-200">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-6">
+            <p class="text-gray-500 text-xs text-center">&copy; 2026 Avada. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Analytics tabs
+function setActiveTab(el) {
+    document.querySelectorAll('.analytics-tab').forEach(t => {
+        t.classList.remove('active');
+        t.classList.add('text-gray-500');
+    });
+    el.classList.add('active');
+    el.classList.remove('text-gray-500');
+}
+
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .testimonial-card, .check-list li').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>

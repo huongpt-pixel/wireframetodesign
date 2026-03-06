@@ -1,0 +1,2215 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "Frame",
+      "clip": true,
+      "width": 800,
+      "height": 600,
+      "fill": "#FFFFFF",
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "pULR8",
+      "x": 0,
+      "y": 0,
+      "name": "AOV Landing Page",
+      "width": 1440,
+      "fill": "$white",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "cK2hU",
+          "name": "Navigation",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$white",
+          "padding": [
+            0,
+            80
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Y1V7q",
+              "name": "navLeft",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "WGGmy",
+                  "name": "navLogo",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$navy",
+                  "cornerRadius": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yUh33",
+                      "name": "navLogoText",
+                      "fill": "$white",
+                      "textGrowth": "fixed-width-height",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "content": "A",
+                      "textAlign": "center",
+                      "textAlignVertical": "middle",
+                      "fontFamily": "$heading-font",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ww9uW",
+                  "name": "navBrand",
+                  "fill": "$navy",
+                  "content": "AOV.ai",
+                  "fontFamily": "$heading-font",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "xW7Z0",
+              "name": "navLinks",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "PSqIx",
+                  "name": "navL1",
+                  "fill": "$text-secondary",
+                  "content": "Features",
+                  "fontFamily": "$body-font",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "uKhSd",
+                  "name": "navL2",
+                  "fill": "$text-secondary",
+                  "content": "Customization",
+                  "fontFamily": "$body-font",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "N2M0j",
+                  "name": "navL3",
+                  "fill": "$text-secondary",
+                  "content": "Reviews",
+                  "fontFamily": "$body-font",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gEDp8",
+              "name": "navCta",
+              "fill": "$navy",
+              "cornerRadius": 8,
+              "padding": [
+                10,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y6nPr",
+                  "name": "navCtaText",
+                  "fill": "$white",
+                  "content": "Get Started Free",
+                  "fontFamily": "$body-font",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "qwwCX",
+          "name": "Hero Section",
+          "width": "fill_container",
+          "fill": "$white",
+          "gap": 60,
+          "padding": 80,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "XKzfB",
+              "name": "Hero Text",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ik8IM",
+                  "name": "heroBadge",
+                  "fill": "#EEF0FF",
+                  "cornerRadius": 20,
+                  "gap": 8,
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wrceJ",
+                      "name": "heroBadgeIcon",
+                      "fill": "$navy",
+                      "content": "Built for Shopify",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "oYZhI",
+                  "name": "heroTitle",
+                  "fill": "$navy",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Take Control of Conversions Inside\nYour Cart",
+                  "lineHeight": 1.1,
+                  "fontFamily": "Poppins",
+                  "fontSize": 64,
+                  "fontWeight": "700",
+                  "letterSpacing": -2
+                },
+                {
+                  "type": "text",
+                  "id": "VjIvs",
+                  "name": "heroSub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": 480,
+                  "content": "Increase order value and reduce drop off at the most critical moment of the sale with AOV.ai",
+                  "lineHeight": 1.6,
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "qwfg5",
+                  "name": "heroBtn",
+                  "fill": "$navy",
+                  "cornerRadius": 10,
+                  "gap": 8,
+                  "padding": [
+                    14,
+                    32
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cnDQf",
+                      "name": "heroBtnText",
+                      "fill": "$white",
+                      "content": "Get started for free",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mDkzn",
+                      "name": "heroBtnArrow",
+                      "fill": "$white",
+                      "content": "→",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Wq3Gr",
+              "name": "Cart Mockup",
+              "width": 380,
+              "fill": "$white",
+              "cornerRadius": 16,
+              "stroke": {
+                "thickness": 1,
+                "fill": "$border-light"
+              },
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#06038D14",
+                "offset": {
+                  "x": 0,
+                  "y": 12
+                },
+                "blur": 32
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CtfRe",
+                  "name": "cartHeader",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$navy",
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "2YD41",
+                      "name": "cartHeaderText",
+                      "fill": "$white",
+                      "content": "Your Cart (3)",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BSECx",
+                      "name": "cartHeaderX",
+                      "fill": "#FFFFFF99",
+                      "content": "✕",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jj4Mh",
+                  "name": "cartProgress",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HOoB8",
+                      "name": "cartProgressText",
+                      "fill": "$navy",
+                      "content": "🚚  You're $12 away from FREE shipping!",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "3Zj5w",
+                      "name": "cartProgressBar",
+                      "width": "fill_container",
+                      "height": 6,
+                      "fill": "#E8E8F0",
+                      "cornerRadius": 99,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 99,
+                          "id": "jwQuH",
+                          "x": 0,
+                          "y": 0,
+                          "name": "cartProgressFill",
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 270,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#06038D",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FF7675",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 6
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "h3wv3",
+                  "name": "Cart Items",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": [
+                    8,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HBhs5",
+                      "name": "item1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 8,
+                          "id": "fdA1u",
+                          "name": "item1Img",
+                          "fill": "#F0F0F5",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e5Gm0",
+                          "name": "item1Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "igziE",
+                              "name": "item1Name",
+                              "fill": "$text-primary",
+                              "content": "Premium Skincare Set",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "GK2Xc",
+                              "name": "item1Qty",
+                              "fill": "$text-muted",
+                              "content": "Qty: 1",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "e9gDp",
+                          "name": "item1Price",
+                          "fill": "$navy",
+                          "content": "$48.00",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JuJRI",
+                      "name": "item2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 8,
+                          "id": "mZvW3",
+                          "name": "item2Img",
+                          "fill": "#F0F0F5",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Chr98",
+                          "name": "item2Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "P5rFh",
+                              "name": "item2Name",
+                              "fill": "$text-primary",
+                              "content": "Hydrating Serum",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "veVZg",
+                              "name": "item2Qty",
+                              "fill": "$text-muted",
+                              "content": "Qty: 2",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "dXKbC",
+                          "name": "item2Price",
+                          "fill": "$navy",
+                          "content": "$36.00",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PGpoe",
+                  "name": "Upsell Add-ons",
+                  "width": "fill_container",
+                  "fill": "#F8F9FC",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "s7HeN",
+                      "name": "upsellLabel",
+                      "fill": "$navy",
+                      "content": "ADD TO YOUR ORDER",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EETjG",
+                      "name": "upsellRow",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oxnxP",
+                          "name": "addon1",
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": 8,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border-light"
+                          },
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "WMS8l",
+                              "name": "addon1Img",
+                              "fill": "#F0F0F5",
+                              "width": 28,
+                              "height": 28
+                            },
+                            {
+                              "type": "text",
+                              "id": "l2pJS",
+                              "name": "addon1Name",
+                              "fill": "$text-primary",
+                              "content": "Gift Wrap",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "btQkc",
+                              "name": "addon1Price",
+                              "fill": "$navy",
+                              "content": "+$4.99",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KI7La",
+                          "name": "addon2",
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": 8,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border-light"
+                          },
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "M9H25",
+                              "name": "addon2Img",
+                              "fill": "#F0F0F5",
+                              "width": 28,
+                              "height": 28
+                            },
+                            {
+                              "type": "text",
+                              "id": "iwGvq",
+                              "name": "addon2Name",
+                              "fill": "$text-primary",
+                              "content": "Protection",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "CQMqK",
+                              "name": "addon2Price",
+                              "fill": "$navy",
+                              "content": "+$2.99",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "0ehG9",
+                          "name": "addon3",
+                          "width": "fill_container",
+                          "fill": "$white",
+                          "cornerRadius": 8,
+                          "stroke": {
+                            "thickness": 1.5,
+                            "fill": "$navy"
+                          },
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "BDfsz",
+                              "name": "addon3Img",
+                              "fill": "#F0F0F5",
+                              "width": 28,
+                              "height": 28
+                            },
+                            {
+                              "type": "text",
+                              "id": "SkXBV",
+                              "name": "addon3Name",
+                              "fill": "$text-primary",
+                              "content": "Travel Pouch",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "3t8yS",
+                              "name": "addon3Price",
+                              "fill": "$navy",
+                              "content": "+$9.99",
+                              "fontFamily": "Inter",
+                              "fontSize": 10,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "6Mx2a",
+                  "name": "Cart Bottom",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "5jnC7",
+                      "name": "trustRow",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nivxv",
+                          "name": "trust1",
+                          "fill": "$text-muted",
+                          "content": "✓ Secure Checkout",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HCVNm",
+                          "name": "trust2",
+                          "fill": "$text-muted",
+                          "content": "✓ Free Returns",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "2Hdv6",
+                          "name": "trust3",
+                          "fill": "$text-muted",
+                          "content": "✓ Fast Delivery",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UFETb",
+                      "name": "checkoutBtn",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$navy",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QxNtj",
+                          "name": "checkoutText",
+                          "fill": "$white",
+                          "content": "Checkout — $84.00",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nfCc9",
+                      "name": "payRow",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "iDeZl",
+                          "name": "applePay",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "#000000",
+                          "cornerRadius": 6,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CvcMN",
+                              "name": "applePayText",
+                              "fill": "$white",
+                              "content": "Apple Pay",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ut8RC",
+                          "name": "payPal",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "#FFC439",
+                          "cornerRadius": 6,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "V7apF",
+                              "name": "payPalText",
+                              "fill": "#000000",
+                              "content": "PayPal",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Cb14k",
+          "name": "Trusted By",
+          "width": "fill_container",
+          "fill": "$white",
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "$border-light"
+          },
+          "layout": "vertical",
+          "gap": 24,
+          "padding": [
+            32,
+            80
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "vURvH",
+              "name": "trustedLabel",
+              "fill": "$text-muted",
+              "content": "Trusted by thousands of Shopify brands",
+              "textAlign": "center",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "iaaf5",
+              "name": "logoRow",
+              "width": "fill_container",
+              "gap": 48,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "LVat0",
+                  "name": "logo1",
+                  "fill": "#E8E8F0",
+                  "width": 100,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "sffob",
+                  "name": "logo2",
+                  "fill": "#E8E8F0",
+                  "width": 90,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "bUzZk",
+                  "name": "logo3",
+                  "fill": "#E8E8F0",
+                  "width": 110,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "ncElb",
+                  "name": "logo4",
+                  "fill": "#E8E8F0",
+                  "width": 80,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "Qx02E",
+                  "name": "logo5",
+                  "fill": "#E8E8F0",
+                  "width": 100,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "9K2WU",
+                  "name": "logo6",
+                  "fill": "#E8E8F0",
+                  "width": 95,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "ZaK5t",
+                  "name": "logo7",
+                  "fill": "#E8E8F0",
+                  "width": 85,
+                  "height": 28
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "eKwxl",
+                  "name": "logo8",
+                  "fill": "#E8E8F0",
+                  "width": 105,
+                  "height": 28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "PfGqp",
+          "name": "Features Section",
+          "width": "fill_container",
+          "fill": "$bg-light",
+          "layout": "vertical",
+          "gap": 48,
+          "padding": 80,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "RjW4J",
+              "name": "featHeader",
+              "width": 700,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zUQiZ",
+                  "name": "featTitle",
+                  "fill": "$navy",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Everything You Need to Control the Cart",
+                  "lineHeight": 1.2,
+                  "textAlign": "center",
+                  "fontFamily": "Poppins",
+                  "fontSize": 48,
+                  "fontWeight": "700",
+                  "letterSpacing": -1.5
+                },
+                {
+                  "type": "text",
+                  "id": "03B8C",
+                  "name": "featSub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "AOV.ai gives you full control at the most critical moment of the sale to increase order value, reduce drop off, and build trust before checkout",
+                  "lineHeight": 1.7,
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IOjnv",
+              "name": "featCards",
+              "width": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YK2hg",
+                  "name": "Card Upsells",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D10",
+                    "offset": {
+                      "x": 0,
+                      "y": 8
+                    },
+                    "blur": 24
+                  },
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "pKXQ5",
+                      "name": "card1Icon",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#EEF0FF",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dR28n",
+                          "name": "card1IconText",
+                          "fill": "$navy",
+                          "content": "$",
+                          "fontFamily": "Inter",
+                          "fontSize": 22,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "JdizR",
+                      "name": "card1Title",
+                      "fill": "$navy",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Grow Cart Value with Upsells and Rewards",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Poppins",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FxRcr",
+                      "name": "card1Items",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yAHqo",
+                          "name": "card1L1",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Show in cart add ons like gift wrap, shipping protection, and related products",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Nm1Mw",
+                          "name": "card1L2",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Use milestone thresholds to unlock free shipping, discounts, or free gifts",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "5giMG",
+                          "name": "card1L3",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Display clear savings with compare at price and total discount in cart",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IFZzf",
+                  "name": "Card Checkout",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D10",
+                    "offset": {
+                      "x": 0,
+                      "y": 8
+                    },
+                    "blur": 24
+                  },
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zf4Cs",
+                      "name": "card2Icon",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#EEF0FF",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TnMzs",
+                          "name": "card2IconText",
+                          "fill": "$navy",
+                          "content": "⚡",
+                          "fontFamily": "Inter",
+                          "fontSize": 20,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "FvOPw",
+                      "name": "card2Title",
+                      "fill": "$navy",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Reduce Cart Drop Off with Faster Checkout",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Poppins",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gATn3",
+                      "name": "card2Items",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fpgbq",
+                          "name": "card2L1",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Add a quick checkout button directly inside the cart",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "drrjy",
+                          "name": "card2L2",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Enable express payment options for faster checkout",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "OtD3h",
+                          "name": "card2L3",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Allow multiple discount codes without forcing customers to choose one",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QUIrJ",
+                  "name": "Card Trust",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D10",
+                    "offset": {
+                      "x": 0,
+                      "y": 8
+                    },
+                    "blur": 24
+                  },
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "9jTl6",
+                      "name": "card3Icon",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#EEF0FF",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rc2HK",
+                          "name": "card3IconText",
+                          "fill": "$navy",
+                          "content": "🛡",
+                          "fontFamily": "Inter",
+                          "fontSize": 20,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "gq388",
+                      "name": "card3Title",
+                      "fill": "$navy",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Increase Checkout Confidence with Trust Signals",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Poppins",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TwiJ2",
+                      "name": "card3Items",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RQHtu",
+                          "name": "card3L1",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Show trust badges and key reassurance messages in the cart",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gawnA",
+                          "name": "card3L2",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Add an announcement bar for delivery, returns, or support info",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LEMDq",
+                          "name": "card3L3",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "✓  Offer shipping protection to reduce purchase anxiety",
+                          "lineHeight": 1.6,
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HJR95",
+              "name": "featCta",
+              "fill": "$navy",
+              "cornerRadius": 10,
+              "gap": 8,
+              "padding": [
+                14,
+                32
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lNlSO",
+                  "name": "featCtaText",
+                  "fill": "$white",
+                  "content": "Try for free",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "TZMrU",
+          "name": "Brand Touchpoint",
+          "width": "fill_container",
+          "fill": "$white",
+          "gap": 60,
+          "padding": 80,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "6RHjA",
+              "name": "brandLeft",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZKUZi",
+                  "name": "brandTitle",
+                  "fill": "$navy",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Make Your Cart a Brand Touchpoint",
+                  "lineHeight": 1.2,
+                  "fontFamily": "Poppins",
+                  "fontSize": 48,
+                  "fontWeight": "700",
+                  "letterSpacing": -1.5
+                },
+                {
+                  "type": "text",
+                  "id": "IQ0C6",
+                  "name": "brandSub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Use the cart to reinforce your brand identity at one of the most viewed moments in the buying journey.",
+                  "lineHeight": 1.7,
+                  "fontFamily": "Inter",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "A8AO5",
+                  "name": "brandChecks",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jcb05",
+                      "name": "brandC1",
+                      "fill": "#333333",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "✓  Customize colors, layout, and elements to match your brand guidelines",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "F7oX7",
+                      "name": "brandC2",
+                      "fill": "#333333",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "✓  Fully responsive on desktop and mobile for a consistent brand look",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EOUim",
+              "name": "Brand Image Placeholder",
+              "width": "fill_container",
+              "height": 400,
+              "fill": "#F0F0F5",
+              "cornerRadius": 16,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "rRL2c",
+                  "name": "brandPlaceholder",
+                  "fill": "$text-muted",
+                  "content": "Screenshot placeholder",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pggsL",
+          "name": "Testimonials",
+          "width": "fill_container",
+          "fill": "$bg-light",
+          "layout": "vertical",
+          "gap": 48,
+          "padding": 80,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "L8W8c",
+              "name": "testHeader",
+              "width": 700,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "7NfeM",
+                  "name": "testTitle",
+                  "fill": "$navy",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Trusted by Thousands of Businesses Worldwide",
+                  "lineHeight": 1.2,
+                  "textAlign": "center",
+                  "fontFamily": "Poppins",
+                  "fontSize": 48,
+                  "fontWeight": "700",
+                  "letterSpacing": -1.5
+                },
+                {
+                  "type": "text",
+                  "id": "5hs6l",
+                  "name": "testSub",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Real insights from businesses driving growth with AOV.ai cart drawer",
+                  "lineHeight": 1.7,
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I0aDZ",
+              "name": "testGrid",
+              "width": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w3ZpI",
+                  "name": "Review Timond",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D0C",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 20
+                  },
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KCXkR",
+                      "name": "t1Stars",
+                      "fill": "#FACC15",
+                      "content": "★★★★★",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "sthoh",
+                      "name": "t1Quote",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "&quot;Been using this for about 2 weeks now and my conversion rate literally went up. The cart drawer is smooth, loads fast, and looks way more professional than what I had before.&quot;",
+                      "lineHeight": 1.6,
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Sk2ej",
+                      "name": "t1Author",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Qjjc9",
+                          "name": "t1Avatar",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#EEF0FF",
+                          "cornerRadius": 99,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "e4ilF",
+                              "name": "t1AvatarText",
+                              "fill": "$navy",
+                              "content": "T",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "q4fL5",
+                          "name": "t1Info",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GQKZr",
+                              "name": "t1Name",
+                              "fill": "$text-primary",
+                              "content": "Timond",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WvVtp",
+                              "name": "t1Loc",
+                              "fill": "$text-muted",
+                              "content": "United States",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eYTix",
+                  "name": "Review Aviveta",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D0C",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 20
+                  },
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MbJph",
+                      "name": "t2Stars",
+                      "fill": "#FACC15",
+                      "content": "★★★★★",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "8G071",
+                      "name": "t2Quote",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "&quot;AOV.ai Cart Drawer has been a total game-changer for my store's revenue. The features are powerful and easy to set up. Highly recommend this app to anyone looking to grow their business!&quot;",
+                      "lineHeight": 1.6,
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ORbXa",
+                      "name": "t2Author",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Gdz4t",
+                          "name": "t2Avatar",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#FFF0EE",
+                          "cornerRadius": 99,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rd9hz",
+                              "name": "t2AvatarText",
+                              "fill": "$coral",
+                              "content": "A",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "p8ieF",
+                          "name": "t2Info",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "eW4aG",
+                              "name": "t2Name",
+                              "fill": "$text-primary",
+                              "content": "Aviveta",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "fi7NF",
+                              "name": "t2Loc",
+                              "fill": "$text-muted",
+                              "content": "Finland",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xpWoP",
+                  "name": "Review BF Pro",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D0C",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 20
+                  },
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xoKvm",
+                      "name": "t3Stars",
+                      "fill": "#FACC15",
+                      "content": "★★★★★",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "nmW4v",
+                      "name": "t3Quote",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "&quot;This app has helped me increase my average order value and improve my store's conversion rate. Upsell and cross-sell features work smoothly. The customization options are very flexible.&quot;",
+                      "lineHeight": 1.6,
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I7FRC",
+                      "name": "t3Author",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BPPes",
+                          "name": "t3Avatar",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#E8F5E9",
+                          "cornerRadius": 99,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QwI57",
+                              "name": "t3AvatarText",
+                              "fill": "#2E7D32",
+                              "content": "B",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FKYA7",
+                          "name": "t3Info",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Lxc2N",
+                              "name": "t3Name",
+                              "fill": "$text-primary",
+                              "content": "BF PROFESSIONALS",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "OTU5m",
+                              "name": "t3Loc",
+                              "fill": "$text-muted",
+                              "content": "India",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "h2OKc",
+              "name": "testRow2",
+              "width": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nnEbI",
+                  "name": "Review M2C",
+                  "width": "fill_container",
+                  "fill": "$white",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#06038D0C",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 20
+                  },
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "j4LVp",
+                      "name": "t4Stars",
+                      "fill": "#FACC15",
+                      "content": "★★★★★",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "BVwyB",
+                      "name": "t4Quote",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "&quot;AOV Cart Drawer works smoothly and really helps improve the cart experience and conversions. The setup was simple and the customization options are very useful.&quot;",
+                      "lineHeight": 1.6,
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uhhCR",
+                      "name": "t4Author",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OM5QK",
+                          "name": "t4Avatar",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#F3E8FF",
+                          "cornerRadius": 99,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rASvh",
+                              "name": "t4AvatarText",
+                              "fill": "#7C3AED",
+                              "content": "M",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "24Gux",
+                          "name": "t4Info",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HtqtW",
+                              "name": "t4Name",
+                              "fill": "$text-primary",
+                              "content": "M2C Global Hub",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "QIzsy",
+                              "name": "t4Loc",
+                              "fill": "$text-muted",
+                              "content": "India",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "UtjVz",
+          "name": "Final CTA",
+          "width": "fill_container",
+          "fill": "$navy",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 80,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Cvy9h",
+              "name": "ctaTitle",
+              "fill": "$white",
+              "textGrowth": "fixed-width",
+              "width": 700,
+              "content": "Turn Your Cart into a Revenue Driver",
+              "lineHeight": 1.2,
+              "textAlign": "center",
+              "fontFamily": "Poppins",
+              "fontSize": 48,
+              "fontWeight": "700",
+              "letterSpacing": -1.5
+            },
+            {
+              "type": "text",
+              "id": "4xFqW",
+              "name": "ctaSub",
+              "fill": "#FFFFFFB3",
+              "textGrowth": "fixed-width",
+              "width": 600,
+              "content": "Make every cart session count with better control and higher order value",
+              "lineHeight": 1.7,
+              "textAlign": "center",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "8ApaV",
+              "name": "ctaBtn",
+              "fill": "$white",
+              "cornerRadius": 10,
+              "gap": 8,
+              "padding": [
+                16,
+                36
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AfdQE",
+                  "name": "ctaBtnText",
+                  "fill": "$navy",
+                  "content": "Start for free now",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "NgUQW",
+                  "name": "ctaBtnArrow",
+                  "fill": "$navy",
+                  "content": "→",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "TGyvS",
+          "name": "Footer",
+          "width": "fill_container",
+          "height": 80,
+          "fill": "#F8F9FC",
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "$border-light"
+          },
+          "padding": [
+            0,
+            80
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "grM7F",
+              "name": "footerLeft",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qRj5W",
+                  "name": "footerLogo",
+                  "width": 28,
+                  "height": 28,
+                  "fill": "$navy",
+                  "cornerRadius": 6,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "1tzP1",
+                      "name": "footerLogoText",
+                      "fill": "$white",
+                      "content": "A",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "odIn3",
+                  "name": "footerBrand",
+                  "fill": "$navy",
+                  "content": "AOV.ai",
+                  "fontFamily": "Poppins",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "ZzBq0",
+              "name": "footerCenter",
+              "fill": "$text-muted",
+              "content": "Part of the Avada ecosystem. Built for Shopify.",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "50LZE",
+              "name": "footerLinks",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qDkW0",
+                  "name": "footerL1",
+                  "fill": "$text-muted",
+                  "content": "Privacy",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "d9Zqm",
+                  "name": "footerL2",
+                  "fill": "$text-muted",
+                  "content": "Terms",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "0UnMu",
+                  "name": "footerL3",
+                  "fill": "$text-muted",
+                  "content": "Contact",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg-light": {
+      "type": "color",
+      "value": "#F8F9FCFF"
+    },
+    "body-font": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "border-light": {
+      "type": "color",
+      "value": "#E8E8F0FF"
+    },
+    "coral": {
+      "type": "color",
+      "value": "#E8453CFF"
+    },
+    "coral-dark": {
+      "type": "color",
+      "value": "#D13A32FF"
+    },
+    "heading-font": {
+      "type": "string",
+      "value": "Poppins"
+    },
+    "navy": {
+      "type": "color",
+      "value": "#06038DFF"
+    },
+    "navy-light": {
+      "type": "color",
+      "value": "#1A17A0FF"
+    },
+    "text-muted": {
+      "type": "color",
+      "value": "#9E9E9EFF"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#1A1A2EFF"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#616161FF"
+    },
+    "white": {
+      "type": "color",
+      "value": "#FFFFFFFF"
+    }
+  }
+}

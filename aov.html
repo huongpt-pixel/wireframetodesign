@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOV.ai - Take Control of Conversions Inside Your Cart | Avada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#06038d',
+                        'navy-light': '#1a17a0',
+                        coral: '#e8453c',
+                        'coral-dark': '#d13a32',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.03em;
+            font-weight: 700 !important;
+        }
+        h1 {
+            font-size: 64px !important;
+            line-height: 72px !important;
+        }
+        h2 {
+            font-size: 48px !important;
+            line-height: 72px !important;
+        }
+        body {
+            color: #616161;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .shadow-card {
+            box-shadow:
+                0 1px 2px rgba(6, 3, 141, 0.04),
+                0 4px 12px rgba(6, 3, 141, 0.06),
+                0 12px 32px rgba(6, 3, 141, 0.08);
+        }
+        .shadow-card-hover {
+            box-shadow:
+                0 2px 4px rgba(6, 3, 141, 0.06),
+                0 8px 20px rgba(6, 3, 141, 0.08),
+                0 20px 48px rgba(6, 3, 141, 0.1);
+        }
+        .shadow-float {
+            box-shadow:
+                0 2px 8px rgba(6, 3, 141, 0.06),
+                0 8px 24px rgba(6, 3, 141, 0.1);
+        }
+
+        .btn-navy {
+            background: #06038d;
+            color: #fff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-navy:hover {
+            background: #1a17a0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(6, 3, 141, 0.3);
+        }
+        .btn-navy:active { transform: translateY(0); }
+        .btn-navy:focus-visible {
+            outline: 2px solid #06038d;
+            outline-offset: 2px;
+        }
+
+        .btn-coral {
+            background: #e8453c;
+            color: #fff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-coral:hover {
+            background: #d13a32;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(232, 69, 60, 0.3);
+        }
+        .btn-coral:active { transform: translateY(0); }
+        .btn-coral:focus-visible {
+            outline: 2px solid #e8453c;
+            outline-offset: 2px;
+        }
+
+        .btn-outline-navy {
+            border: 1.5px solid #06038d;
+            color: #06038d;
+            background: transparent;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        }
+        .btn-outline-navy:hover {
+            background: rgba(6, 3, 141, 0.05);
+            transform: translateY(-1px);
+        }
+        .btn-outline-navy:active { transform: translateY(0); }
+        .btn-outline-navy:focus-visible {
+            outline: 2px solid #06038d;
+            outline-offset: 2px;
+        }
+
+        .btn-outline-white {
+            border: 1.5px solid #fff;
+            color: #fff;
+            background: transparent;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        }
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        .btn-outline-white:active { transform: translateY(0); }
+        .btn-outline-white:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #06038d;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .btn-white:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+        }
+        .btn-white:active { transform: translateY(0); }
+        .btn-white:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 14px;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .check-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 20px;
+            height: 20px;
+            background: #06038d;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 12px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .logo-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .logo-track {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            width: max-content;
+        }
+        .logo-track-left {
+            animation: scrollLeft 60s linear infinite;
+        }
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .brand-logo {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+            flex-shrink: 0;
+        }
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .feature-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .testimonial-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #06038D 0%, #FF7675 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-gradient {
+            background: linear-gradient(90deg, #06038D 0%, #FF7675 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cart mockup styles */
+        .cart-mockup {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .progress-bar-track {
+            background: #e5e7eb;
+            border-radius: 999px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #06038D, #FF7675);
+            height: 100%;
+            border-radius: 999px;
+            width: 72%;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <img src="brand-assets/logo-avada.png" alt="Avada" class="h-8 w-8">
+                    <span class="font-heading text-navy font-bold text-xl" style="font-size: 20px !important; line-height: 1.2 !important;">AOV.ai</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-gray-600 hover:text-navy text-sm font-medium" style="font-size: 14px;">Features</a>
+                    <a href="#brand" class="text-gray-600 hover:text-navy text-sm font-medium" style="font-size: 14px;">Customization</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-navy text-sm font-medium" style="font-size: 14px;">Reviews</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="btn-navy px-5 py-2.5 rounded-lg text-sm font-semibold inline-block">Get Started Free</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-[0.03]" style="background: radial-gradient(circle at 70% 30%, #06038d, transparent 70%);"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h1 class="text-navy mb-6">Take Control of <span class="text-gradient">Conversions</span> Inside Your Cart</h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-lg" style="font-size: 20px;">Increase order value and reduce drop off at the most critical moment of the sale with AOV.ai</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="btn-navy px-8 py-3.5 rounded-xl text-base font-semibold inline-flex items-center gap-2">
+                            Get started for free
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Cart Drawer Mockup -->
+                <div class="fade-in relative">
+                    <div class="cart-mockup shadow-float max-w-sm ml-auto border border-gray-100">
+                        <!-- Cart Header -->
+                        <div class="bg-navy text-white px-5 py-3 flex items-center justify-between">
+                            <span class="font-semibold text-sm" style="font-size: 14px;">Your Cart (3)</span>
+                            <svg class="w-5 h-5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </div>
+                        <!-- Free Shipping Bar -->
+                        <div class="px-5 pt-4 pb-2">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-xs font-medium text-navy" style="font-size: 12px;">You're $12 away from <strong>FREE shipping!</strong></span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                        <!-- Cart Items -->
+                        <div class="px-5 py-3 space-y-3">
+                            <div class="flex items-center gap-3 py-2 border-b border-gray-50">
+                                <div class="w-14 h-14 bg-gray-100 rounded-lg flex-shrink-0"></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-medium text-gray-800 truncate" style="font-size: 13px;">Premium Skincare Set</p>
+                                    <p class="text-xs text-gray-400" style="font-size: 11px;">Qty: 1</p>
+                                </div>
+                                <span class="text-sm font-semibold text-navy" style="font-size: 13px;">$48.00</span>
+                            </div>
+                            <div class="flex items-center gap-3 py-2 border-b border-gray-50">
+                                <div class="w-14 h-14 bg-gray-100 rounded-lg flex-shrink-0"></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-medium text-gray-800 truncate" style="font-size: 13px;">Hydrating Serum</p>
+                                    <p class="text-xs text-gray-400" style="font-size: 11px;">Qty: 2</p>
+                                </div>
+                                <span class="text-sm font-semibold text-navy" style="font-size: 13px;">$36.00</span>
+                            </div>
+                        </div>
+                        <!-- Upsell Add-ons -->
+                        <div class="px-5 py-3 bg-gray-50/70">
+                            <p class="text-xs font-semibold text-navy mb-2" style="font-size: 11px;">ADD TO YOUR ORDER</p>
+                            <div class="flex gap-2">
+                                <div class="flex-1 bg-white rounded-lg p-2 border border-gray-100 text-center">
+                                    <div class="w-8 h-8 bg-gray-100 rounded mx-auto mb-1"></div>
+                                    <p class="text-[10px] font-medium text-gray-700" style="font-size: 10px;">Gift Wrap</p>
+                                    <p class="text-[10px] text-navy font-semibold" style="font-size: 10px;">+$4.99</p>
+                                </div>
+                                <div class="flex-1 bg-white rounded-lg p-2 border border-gray-100 text-center">
+                                    <div class="w-8 h-8 bg-gray-100 rounded mx-auto mb-1"></div>
+                                    <p class="text-[10px] font-medium text-gray-700" style="font-size: 10px;">Shipping Protection</p>
+                                    <p class="text-[10px] text-navy font-semibold" style="font-size: 10px;">+$2.99</p>
+                                </div>
+                                <div class="flex-1 bg-white rounded-lg p-2 border border-navy/20 text-center ring-1 ring-navy/10">
+                                    <div class="w-8 h-8 bg-gray-100 rounded mx-auto mb-1"></div>
+                                    <p class="text-[10px] font-medium text-gray-700" style="font-size: 10px;">Travel Pouch</p>
+                                    <p class="text-[10px] text-navy font-semibold" style="font-size: 10px;">+$9.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Trust Badges -->
+                        <div class="px-5 py-3 flex items-center justify-center gap-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[10px] text-gray-500" style="font-size: 10px;">Secure Checkout</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[10px] text-gray-500" style="font-size: 10px;">Free Returns</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[10px] text-gray-500" style="font-size: 10px;">Fast Delivery</span>
+                            </div>
+                        </div>
+                        <!-- Checkout Button -->
+                        <div class="px-5 pb-4 pt-2">
+                            <div class="bg-navy text-white text-center py-3 rounded-lg text-sm font-semibold" style="font-size: 14px;">Checkout - $84.00</div>
+                            <div class="flex gap-2 mt-2">
+                                <div class="flex-1 bg-black text-white text-center py-2 rounded-md text-xs" style="font-size: 11px;">Apple Pay</div>
+                                <div class="flex-1 bg-[#ffc439] text-black text-center py-2 rounded-md text-xs font-semibold" style="font-size: 11px;">PayPal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-12 border-t border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <p class="text-center text-sm text-gray-400 mb-8 font-medium" style="font-size: 14px;">Trusted by thousands of Shopify brands</p>
+            <div class="logo-marquee">
+                <div class="logo-track logo-track-left">
+                    <img src="logo brand - joy/allbirds.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/paulas-choice.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/switchbot.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/candier.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/lynk-fragrances.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/singularu.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/novapro.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/the-skin-bay.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/tiny-land.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/korean-skincare.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/pure-encapsulations.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/glamourus.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/the-tinsel-rack.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/redber-coffee.png" alt="Brand" class="brand-logo h-8">
+                    <!-- Duplicated for seamless scroll -->
+                    <img src="logo brand - joy/allbirds.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/paulas-choice.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/switchbot.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/candier.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/lynk-fragrances.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/singularu.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/novapro.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/the-skin-bay.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/tiny-land.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/korean-skincare.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/pure-encapsulations.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/glamourus.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/the-tinsel-rack.png" alt="Brand" class="brand-logo h-8">
+                    <img src="logo brand - joy/redber-coffee.png" alt="Brand" class="brand-logo h-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Everything You Need -->
+    <section id="features" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="text-navy mb-4">Everything You Need to <span class="text-gradient">Control the Cart</span></h2>
+                <p class="text-gray-600 text-lg">AOV.ai gives you full control at the most critical moment of the sale to increase order value, reduce drop off, and build trust before checkout</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Card 1: Grow Cart Value -->
+                <div class="feature-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-navy text-xl mb-4" style="font-size: 22px !important; line-height: 1.3 !important;">Grow Cart Value with Upsells and Rewards</h3>
+                    <ul class="check-list space-y-0">
+                        <li>Show in cart add ons like gift wrap, shipping protection, and related products</li>
+                        <li>Use milestone thresholds to unlock free shipping, discounts, or free gifts</li>
+                        <li>Display clear savings with compare at price and total discount in cart</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Reduce Drop Off -->
+                <div class="feature-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-navy text-xl mb-4" style="font-size: 22px !important; line-height: 1.3 !important;">Reduce Cart Drop Off with Faster Checkout</h3>
+                    <ul class="check-list space-y-0">
+                        <li>Add a quick checkout button directly inside the cart</li>
+                        <li>Enable express payment options for faster checkout</li>
+                        <li>Allow multiple discount codes without forcing customers to choose one</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Trust Signals -->
+                <div class="feature-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-navy text-xl mb-4" style="font-size: 22px !important; line-height: 1.3 !important;">Increase Checkout Confidence with Trust Signals</h3>
+                    <ul class="check-list space-y-0">
+                        <li>Show trust badges and key reassurance messages in the cart</li>
+                        <li>Add an announcement bar for delivery, returns, or support info</li>
+                        <li>Offer shipping protection to reduce purchase anxiety</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center fade-in">
+                <a href="#" class="btn-navy px-8 py-3.5 rounded-xl text-base font-semibold inline-block">Try for free</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Brand Touchpoint -->
+    <section id="brand" class="py-24 bg-gray-50/60">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h2 class="text-navy mb-6">Make Your Cart a <span class="text-gradient">Brand Touchpoint</span></h2>
+                    <p class="text-gray-600 text-lg mb-8">Use the cart to reinforce your brand identity at one of the most viewed moments in the buying journey.</p>
+                    <ul class="check-list space-y-0">
+                        <li>Customize colors, layout, and elements to match your brand guidelines</li>
+                        <li>Fully responsive on desktop and mobile for a consistent brand look</li>
+                    </ul>
+                </div>
+                <div class="fade-in">
+                    <!-- Customization Preview Mockup -->
+                    <div class="relative">
+                        <div class="bg-white rounded-2xl shadow-card p-6 border border-gray-100">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                <span class="text-xs text-gray-400 ml-2" style="font-size: 11px;">Cart Customizer</span>
+                            </div>
+                            <!-- Color palette row -->
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-xs text-gray-500" style="font-size: 11px;">Brand Color</span>
+                                <div class="flex gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-navy ring-2 ring-navy/20"></div>
+                                    <div class="w-6 h-6 rounded-full bg-coral"></div>
+                                    <div class="w-6 h-6 rounded-full bg-emerald-500"></div>
+                                    <div class="w-6 h-6 rounded-full bg-violet-500"></div>
+                                </div>
+                            </div>
+                            <!-- Layout options -->
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="border-2 border-navy rounded-lg p-3">
+                                    <div class="w-full h-2 bg-navy rounded mb-2"></div>
+                                    <div class="space-y-1.5">
+                                        <div class="flex gap-2"><div class="w-8 h-8 bg-gray-100 rounded"></div><div class="flex-1 space-y-1"><div class="h-1.5 bg-gray-200 rounded w-3/4"></div><div class="h-1.5 bg-gray-100 rounded w-1/2"></div></div></div>
+                                        <div class="flex gap-2"><div class="w-8 h-8 bg-gray-100 rounded"></div><div class="flex-1 space-y-1"><div class="h-1.5 bg-gray-200 rounded w-2/3"></div><div class="h-1.5 bg-gray-100 rounded w-1/3"></div></div></div>
+                                    </div>
+                                    <div class="w-full h-6 bg-navy rounded mt-2"></div>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-3 opacity-60">
+                                    <div class="w-full h-2 bg-gray-300 rounded mb-2"></div>
+                                    <div class="space-y-1.5">
+                                        <div class="flex gap-2"><div class="w-8 h-8 bg-gray-100 rounded"></div><div class="flex-1 space-y-1"><div class="h-1.5 bg-gray-200 rounded w-3/4"></div><div class="h-1.5 bg-gray-100 rounded w-1/2"></div></div></div>
+                                        <div class="flex gap-2"><div class="w-8 h-8 bg-gray-100 rounded"></div><div class="flex-1 space-y-1"><div class="h-1.5 bg-gray-200 rounded w-2/3"></div><div class="h-1.5 bg-gray-100 rounded w-1/3"></div></div></div>
+                                    </div>
+                                    <div class="w-full h-6 bg-gray-300 rounded mt-2"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                <span class="text-xs text-gray-500" style="font-size: 11px;">Changes saved. Preview on your store.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="text-navy mb-4">Trusted by Thousands of <span class="text-gradient">Businesses Worldwide</span></h2>
+                <p class="text-gray-600 text-lg">Real insights from businesses driving growth with AOV.ai cart drawer</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed" style="font-size: 16px;">"Been using this for about 2 weeks now and my conversion rate literally went up. The cart drawer is smooth, loads fast, and looks way more professional than what I had before. Customers love that they can add discount codes right in the cart and the progress bar for free shipping is genius - people are definitely adding more items to hit that threshold"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center">
+                            <span class="text-navy font-semibold text-sm" style="font-size: 14px;">T</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-sm" style="font-size: 14px;">Timond</p>
+                            <p class="text-gray-400 text-xs" style="font-size: 12px;">United States</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed" style="font-size: 16px;">"AOV.ai Cart Drawer has been a total game-changer for my store's revenue. The features are powerful and easy to set up. Huge thanks to Susan for the incredible help - she made the entire process seamless and answered all my questions instantly. Highly recommend this app to anyone looking to grow their business!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-coral/10 flex items-center justify-center">
+                            <span class="text-coral font-semibold text-sm" style="font-size: 14px;">A</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-sm" style="font-size: 14px;">Aviveta</p>
+                            <p class="text-gray-400 text-xs" style="font-size: 12px;">Finland</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed" style="font-size: 16px;">"I am very satisfied with AOV.ai Cart Drawer Cart Upsell. This app has helped me increase my average order value and improve my store's conversion rate. Upsell and cross-sell features work smoothly and help customers add more products easily before checkout. The customization options are also very flexible, so I could match it with my store's branding."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
+                            <span class="text-green-600 font-semibold text-sm" style="font-size: 14px;">B</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-sm" style="font-size: 14px;">BF PROFESSIONALS</p>
+                            <p class="text-gray-400 text-xs" style="font-size: 12px;">India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card shadow-card rounded-2xl p-8 bg-white fade-in">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed" style="font-size: 16px;">"AOV Cart Drawer works smoothly and really helps improve the cart experience and conversions. The setup was simple and the customization options are very useful."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center">
+                            <span class="text-violet-600 font-semibold text-sm" style="font-size: 14px;">M</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-sm" style="font-size: 14px;">M2C Global Hub</p>
+                            <p class="text-gray-400 text-xs" style="font-size: 12px;">India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-24 bg-navy relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 opacity-10" style="background: radial-gradient(circle at 20% 50%, #FF7675, transparent 50%), radial-gradient(circle at 80% 50%, #e8453c, transparent 50%);"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <div class="fade-in">
+                <h2 class="text-white mb-6" style="line-height: 64px !important;">Turn Your Cart into a <span style="background: linear-gradient(90deg, #FF7675, #ffd1d0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Revenue Driver</span></h2>
+                <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto">Make every cart session count with better control and higher order value</p>
+                <a href="#" class="btn-white px-10 py-4 rounded-xl text-base font-semibold inline-flex items-center gap-2">
+                    Start for free now
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <img src="brand-assets/logo-avada.png" alt="Avada" class="h-7 w-7">
+                    <span class="font-heading text-navy font-bold text-lg" style="font-size: 18px !important; line-height: 1.2 !important;">AOV.ai</span>
+                </div>
+                <p class="text-gray-400 text-sm" style="font-size: 14px;">Part of the Avada ecosystem. Built for Shopify.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-gray-400 hover:text-navy text-sm" style="font-size: 14px;">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-navy text-sm" style="font-size: 14px;">Terms</a>
+                    <a href="#" class="text-gray-400 hover:text-navy text-sm" style="font-size: 14px;">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer for fade-in -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

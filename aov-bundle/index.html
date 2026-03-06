@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AOV Bundle - Easy Bundle Builder built to Lift Conversion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#06038D',
+            coral: '#E8453C',
+            'heading': '#1A1A2E',
+            'body': '#616161',
+            'light-bg': '#F8F9FC',
+            'border': '#E5E7EB',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            serif: ['DM Serif Display', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; color: #616161; background: #fff; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #06038D 0%, #FF7675 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(45deg, #D0D3E0 1px, transparent 1px),
+        linear-gradient(-45deg, #D0D3E0 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.08) 40%, transparent 65%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.08) 40%, transparent 65%);
+    }
+
+    .nav-link {
+      color: #1A1A2E;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #06038D; }
+
+    .btn-navy {
+      background: #06038D;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .btn-navy:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(6,3,141,0.25);
+    }
+    .btn-navy:active { transform: translateY(0); }
+    .btn-navy:focus-visible { outline: 2px solid #06038D; outline-offset: 2px; }
+
+    .btn-outline {
+      background: transparent;
+      color: #1A1A2E;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      border: 1px solid #E5E7EB;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: #06038D; color: #06038D; transform: translateY(-1px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid #06038D; outline-offset: 2px; }
+
+    .tab-btn {
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #616161;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .tab-btn:hover { color: #06038D; }
+    .tab-btn.active {
+      color: #06038D;
+      border-bottom-color: #06038D;
+    }
+    .tab-btn:focus-visible { outline: 2px solid #06038D; outline-offset: 2px; }
+
+    .tab-content { display: none !important; }
+    .tab-content.active { display: flex !important; }
+
+    .card-shadow {
+      box-shadow: 0 4px 25px 0 rgba(6,3,141,0.06);
+    }
+
+    .testimonial-card {
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 28px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 4px 20px rgba(6,3,141,0.08);
+      transform: translateY(-2px);
+    }
+
+    .support-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 25px 0 rgba(6,3,141,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .support-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(6,3,141,0.1);
+    }
+
+    .image-placeholder {
+      background: #EEF0FF;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A0A4B8;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 25px 0 rgba(0,0,0,0.10);
+    }
+
+    .check-item::before {
+      content: '✓';
+      color: #06038D;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; color: #1A1A2E; }
+    h1 { font-size: 64px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em; }
+    h2 { font-size: 48px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+    h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+
+    @media (max-width: 1024px) {
+      h1 { font-size: 48px; }
+      h2 { font-size: 36px; }
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-white border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
+      <div class="flex items-center gap-10">
+        <a href="#"><img src="../brand-assets/logo-avada.png" alt="AVADA" class="h-8"></a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#" class="nav-link">Products</a>
+          <a href="#" class="nav-link">Solutions</a>
+          <a href="#" class="nav-link">Resources</a>
+          <a href="#" class="nav-link">Shopify free trial</a>
+        </div>
+      </div>
+      <a href="#" class="btn-navy text-sm !py-3 !px-6">Get started for free</a>
+    </div>
+  </nav>
+
+  <!-- Section 1: Hero -->
+  <section class="relative bg-light-bg overflow-hidden">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="relative max-w-[1200px] mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1 flex flex-col gap-7">
+        <div class="inline-flex items-center gap-2 bg-white border border-border rounded-full px-4 py-2 w-fit card-shadow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#06038D"/></svg>
+          <span class="text-sm font-semibold text-heading">Built for Shopify</span>
+        </div>
+        <h1><span class="font-serif font-normal">Easy</span> Bundle Builder <span class="font-serif font-normal">built to</span> <span class="gradient-text">Lift Conversion</span></h1>
+        <p class="text-lg text-body leading-relaxed max-w-lg">Turn single-item carts into bundled checkouts across product, cart, and checkout.</p>
+        <a href="#" class="btn-navy w-fit">Get started for free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="flex-1">
+        <div class="image-placeholder w-full h-[420px]">Product Screenshot</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Trusted By -->
+  <section class="bg-white py-10">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <p class="text-center text-body text-sm font-medium mb-8">Trusted by thousands of Shopify brands</p>
+      <div class="flex items-center justify-center gap-8 flex-wrap opacity-60">
+        <img src="../logo brand - aov pp/Vector.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60379.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/0x0 1.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60378.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/pure-logo-transparent-black 1.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/Tinamor_3 1.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60377.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/images 12.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60375.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/the-lash-shop-logo 2.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60376.png" alt="Brand" class="h-6 object-contain grayscale">
+        <img src="../logo brand - aov pp/image 60374.png" alt="Brand" class="h-6 object-contain grayscale">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Features with Tabs -->
+  <section class="bg-white py-20">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <div class="text-center mb-6">
+        <h2><span class="font-serif font-normal">Power your store with</span><br><span class="gradient-text">a complete bundle engine</span></h2>
+      </div>
+      <p class="text-center text-body text-base leading-relaxed max-w-[600px] mx-auto mb-10">Different goals need different bundle strategies. Choose how you want shoppers to act, and AOV.ai handles the rest</p>
+
+      <!-- Tabs -->
+      <div class="flex justify-center border-b border-border mb-0">
+        <button class="tab-btn active" onclick="switchTab(0)">Volume Discounts</button>
+        <button class="tab-btn" onclick="switchTab(1)">Smart Add-ons</button>
+        <button class="tab-btn" onclick="switchTab(2)">Mix & Match</button>
+      </div>
+
+      <!-- Tab Content 1: Volume Discounts -->
+      <div class="tab-content active py-10 flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 flex flex-col gap-5">
+          <h3 class="text-[26px] font-semibold text-heading leading-tight">Drive higher units per order with volume discounts</h3>
+          <p class="text-body text-[15px] leading-relaxed">Turn one item buyers into multi item carts with simple quantity discounts that automatically apply as shoppers add more</p>
+          <div class="flex flex-col gap-3">
+            <p class="check-item text-body text-sm">Apply discount for exact quantity only</p>
+            <p class="check-item text-body text-sm">Combine with product discounts or block stacking</p>
+            <p class="check-item text-body text-sm">Limit uses per customer to control margin</p>
+          </div>
+        </div>
+        <div class="flex-1">
+          <div class="image-placeholder w-full h-[340px]">Bundle Widget Screenshot</div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Smart Add-ons -->
+      <div class="tab-content py-10 flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 flex flex-col gap-5">
+          <h3 class="text-[26px] font-semibold text-heading leading-tight">Convert more carts with smart add-on bundles</h3>
+          <p class="text-body text-[15px] leading-relaxed">Boost sales with smart add on suggestions that make it easy for shoppers to add the full set in one click</p>
+          <div class="flex flex-col gap-3">
+            <p class="check-item text-body text-sm">AI recommendation, same collection, specific product, or specific collection</p>
+            <p class="check-item text-body text-sm">Minimum quantity, markets, and scheduling controls</p>
+            <p class="check-item text-body text-sm">Optional bundle discount with stacking controls</p>
+          </div>
+        </div>
+        <div class="flex-1">
+          <div class="image-placeholder w-full h-[340px]">Add-on Widget Screenshot</div>
+        </div>
+      </div>
+
+      <!-- Tab Content 3: Mix & Match -->
+      <div class="tab-content py-10 flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 flex flex-col gap-5">
+          <h3 class="text-[26px] font-semibold text-heading leading-tight">Build bigger carts with mix and match bundles</h3>
+          <p class="text-body text-[15px] leading-relaxed">Increase cart value by letting shoppers mix and match their set with a guided bundle builder experience</p>
+          <div class="flex flex-col gap-3">
+            <p class="check-item text-body text-sm">Mix and match from selected products or collections</p>
+            <p class="check-item text-body text-sm">Bundle rules like pick X items to unlock the deal</p>
+            <p class="check-item text-body text-sm">Fixed bundles for ready made best sellers</p>
+          </div>
+        </div>
+        <div class="flex-1">
+          <div class="image-placeholder w-full h-[340px]">Mix & Match Widget Screenshot</div>
+        </div>
+      </div>
+
+      <!-- CTA Row -->
+      <div class="flex items-center justify-center gap-4 mt-2">
+        <a href="#" class="btn-navy text-sm !py-3 !px-7">Start for free</a>
+        <a href="#" class="btn-outline text-sm !py-3 !px-7">Discover more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Brand Widgets -->
+  <section class="bg-light-bg py-20">
+    <div class="max-w-[1200px] mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1">
+        <div class="image-placeholder w-full h-[380px]">Widget Customization Screenshot</div>
+      </div>
+      <div class="flex-1 flex flex-col gap-5">
+        <h2 class="text-[32px]"><span class="font-serif font-normal">On-brand bundle</span> widgets with <span class="gradient-text font-serif font-normal">full design control</span></h2>
+        <p class="text-body leading-relaxed">Match layout, colors, and content to your theme so every offer looks consistent across product, cart, and checkout.</p>
+        <div class="flex flex-col gap-3">
+          <p class="check-item text-body text-sm">Pick widget formats for each offer type</p>
+          <p class="check-item text-body text-sm">Fine tune spacing, badges, and labels for clarity</p>
+          <p class="check-item text-body text-sm">Preview on storefront before going live</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Analytics -->
+  <section class="bg-white py-20">
+    <div class="max-w-[1200px] mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1 flex flex-col gap-5">
+        <h2 class="text-[32px]"><span class="font-serif font-normal">Real-Time Sales &</span><br>Performance Analytics</h2>
+        <p class="text-body leading-relaxed">Track live bundle performance with dynamic charts and real time metrics so you can spot trends and make decisions</p>
+      </div>
+      <div class="flex-1">
+        <!-- Analytics Dashboard Mockup -->
+        <div class="w-full bg-white rounded-2xl overflow-hidden card-shadow border border-border">
+          <!-- Top Filter Bar -->
+          <div class="flex items-center gap-3 px-5 py-3 bg-[#FAFBFD] border-b border-border">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-heading">Survey 1# <span class="text-body ml-1">▾</span></div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-heading">📅 Last 30 days <span class="text-body ml-1">▾</span></div>
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-heading bg-white"><span class="text-navy">✦</span> Open AI analytics</div>
+          </div>
+          <!-- Cards Row -->
+          <div class="flex gap-4 p-5">
+            <!-- Conversion Rate Card -->
+            <div class="flex-1 bg-[#F8F9FC] rounded-xl p-6 flex flex-col items-center justify-center text-center gap-1">
+              <p class="text-[13px] font-semibold text-heading self-start">Conversion rate</p>
+              <p class="text-5xl font-bold text-heading mt-3 mb-2">70%</p>
+              <p class="text-xs text-body">of responses was <span class="font-bold text-heading">submitted</span>,</p>
+              <p class="text-xs text-body">while surveys were displayed <span class="font-bold text-heading">100 times</span></p>
+            </div>
+            <!-- Bar Chart Card -->
+            <div class="flex-1 bg-[#F8F9FC] rounded-xl p-5 flex flex-col">
+              <p class="text-[13px] font-semibold text-heading mb-4">Average point by user tag</p>
+              <div class="flex-1 flex items-end justify-around gap-3 pb-1">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] font-semibold text-[#4A90D9]">7.6</span>
+                  <div class="w-9 rounded-t bg-[#4A90D9]" style="height:96px"></div>
+                  <span class="text-[10px] font-medium text-body">Bronze</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] font-semibold text-[#4A90D9]">8.5</span>
+                  <div class="w-9 rounded-t bg-[#4A90D9]" style="height:112px"></div>
+                  <span class="text-[10px] font-medium text-body">Silver</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] font-semibold text-[#4A90D9]">5.4</span>
+                  <div class="w-9 rounded-t bg-[#4A90D9]" style="height:68px"></div>
+                  <span class="text-[10px] font-medium text-body">Gold</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] font-semibold text-[#4A90D9]">5.9</span>
+                  <div class="w-9 rounded-t bg-[#4A90D9]" style="height:76px"></div>
+                  <span class="text-[10px] font-medium text-body">Other</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Stats -->
+  <section class="bg-white py-0 px-10">
+    <div class="max-w-[1200px] mx-auto bg-navy rounded-3xl py-16 px-12 flex flex-col md:flex-row items-center justify-around gap-10" style="box-shadow: 0 8px 40px rgba(6,3,141,0.25), 0 0 60px 4px rgba(74,58,255,0.12);">
+      <div class="text-center">
+        <p class="text-white text-5xl font-bold font-heading">5/5 star</p>
+        <p class="text-white/70 text-base mt-2">Reviews on Shopify</p>
+      </div>
+      <div class="text-center">
+        <p class="text-white text-5xl font-bold font-heading">36,000+</p>
+        <p class="text-white/70 text-base mt-2">Bundle orders processed</p>
+      </div>
+      <div class="text-center">
+        <p class="text-white text-5xl font-bold font-heading">~30%</p>
+        <p class="text-white/70 text-base mt-2">AOV increase</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Testimonials -->
+  <section class="bg-white py-20">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <h2 class="text-center text-[40px] mb-4"><span class="font-serif font-normal">Trusted by teams</span> who run real work</h2>
+      <p class="text-center text-body text-base leading-relaxed max-w-[600px] mx-auto mb-12">Used by thousands of Shopify merchants to launch bundle offers that increase units per order and improve conversion</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1 -->
+        <div class="testimonial-card flex flex-col justify-between">
+          <p class="text-body text-sm leading-relaxed mb-6">"Great experience so far with the AOV Upsell app, especially as first-time users. The mix & match bundle widget is exactly what we needed to boost cart value. Huge thanks to Kyle, Jasmine, and Dana from support — they made sure our widget displayed correctly on our website and guided us through everything step by step. Super responsive, helpful team and a great app overall!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold text-sm">MK</div>
+            <div>
+              <p class="text-heading text-sm font-semibold">Mell's Kitchen</p>
+              <p class="text-body text-xs">United Kingdom</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="testimonial-card flex flex-col justify-between">
+          <p class="text-body text-sm leading-relaxed mb-6">"This app is fantastic for bundling products and increasing AOV on my Shopify store selling food and drinks in India! The setup is super intuitive with AI-powered recommendations and customizable widgets that match my theme perfectly."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-coral/10 flex items-center justify-center text-coral font-bold text-sm">SG</div>
+            <div>
+              <p class="text-heading text-sm font-semibold">Sri Ganga Vilas</p>
+              <p class="text-body text-xs">India</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="testimonial-card flex flex-col justify-between">
+          <p class="text-body text-sm leading-relaxed mb-6">"Excellent app for increasing average order value. Super easy to set up bundles and volume discounts. The design fits perfectly with the store theme and works smoothly on all devices. We noticed higher conversions very quickly. The technical team is extremely active and very supportive for custom changes."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center text-navy font-bold text-sm">CZ</div>
+            <div>
+              <p class="text-heading text-sm font-semibold">Cozmo</p>
+              <p class="text-body text-xs">Pakistan</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="testimonial-card flex flex-col justify-between">
+          <p class="text-body text-sm leading-relaxed mb-6">"AOV Bundles is an amazing app! It has helped us increase our average order value in a very effective way. The support team is extremely friendly, professional, and always ready to help."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-coral/10 flex items-center justify-center text-coral font-bold text-sm">AG</div>
+            <div>
+              <p class="text-heading text-sm font-semibold">Aghsan</p>
+              <p class="text-body text-xs">Qatar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: Support -->
+  <section class="bg-light-bg py-20">
+    <div class="max-w-[1200px] mx-auto px-6 text-center">
+      <h2 class="text-[40px] mb-4"><span class="font-serif font-normal">Your success,</span> backed by real support</h2>
+      <p class="text-body text-base leading-relaxed max-w-[600px] mx-auto mb-12">Every merchant gets the tools and guidance to launch bundles faster, troubleshoot issues quickly, and keep improving results.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="support-card text-left flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#EEF0FF] flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06038D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8v4l-2 2v1h20v-1l-2-2v-4a8 8 0 0 0-8-8z"/><path d="M9.5 21a2.5 2.5 0 0 0 5 0"/><path d="M12 2v2"/></svg>
+          </div>
+          <h3>AI Assistant</h3>
+          <p class="text-body text-sm leading-relaxed">Get bundle type and offer suggestions based on your setup idea in minutes</p>
+        </div>
+        <div class="support-card text-left flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#EEF0FF] flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06038D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>24/7 Expert Support</h3>
+          <p class="text-body text-sm leading-relaxed">Chat with our expert team anytime for setup help, strategy advice, and optimization tips.</p>
+        </div>
+        <div class="support-card text-left flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#EEF0FF] flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06038D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>Ready-built templates</h3>
+          <p class="text-body text-sm leading-relaxed">Ready to use templates designed for all three upsell types.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Final CTA -->
+  <section class="bg-white py-10 px-10">
+    <div class="max-w-[1200px] mx-auto bg-navy rounded-3xl py-20 px-12 text-center relative overflow-hidden">
+      <div class="hero-grid absolute inset-0 opacity-20"></div>
+      <div class="relative">
+        <h2 class="text-white text-[40px] mb-2"><span class="font-serif font-normal">Start improving</span> conversion rate with</h2>
+        <h2 class="text-[40px] mb-6"><span class="gradient-text font-serif font-normal">bundles now</span></h2>
+        <p class="text-white/70 text-base leading-relaxed max-w-[500px] mx-auto mb-8">Install AOV.ai Bundle and launch your first campaign in minutes</p>
+        <div class="flex items-center justify-center gap-4">
+          <a href="#" class="bg-white text-navy font-semibold py-3.5 px-8 rounded-lg hover:shadow-lg transition-transform hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">Start for free now</a>
+          <a href="#" class="border border-white/30 text-white font-semibold py-3.5 px-8 rounded-lg hover:border-white/60 transition-transform hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="h-20"></div>
+
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.tab-content').forEach((content, i) => {
+        content.classList.toggle('active', i === index);
+      });
+    }
+  </script>
+</body>
+</html>
